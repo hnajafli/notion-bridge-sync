@@ -1,6 +1,6 @@
 {
   "name": "notion-bridge-sync",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Two-way Obsidian and Notion sync that keeps your formatting.",
   "main": "main.js",
   "scripts": {

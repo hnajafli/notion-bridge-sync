@@ -1,3 +1,5 @@
+import { getLanguage } from "obsidian";
+
 // UI strings (English + Azerbaijani).
 
 const en = {
@@ -406,11 +408,7 @@ export type Lang = "en" | "az";
 let current: Strings = en;
 
 export function setLanguage(lang: "auto" | Lang): void {
-	let l: Lang = "en";
-	if (lang === "auto") {
-		const ui = (typeof window !== "undefined" && window.localStorage?.getItem("language")) || "en";
-		l = ui.startsWith("az") ? "az" : "en";
-	} else l = lang;
+	const l: Lang = lang === "auto" ? (getLanguage().startsWith("az") ? "az" : "en") : lang;
 	current = l === "az" ? az : en;
 }
 

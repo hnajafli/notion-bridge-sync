@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Requires Obsidian 1.8.7 or later (the APIs the plugin uses, as checked by the community directory review).
+- The interface language follows Obsidian's language through `getLanguage()`.
+
 ## 1.2.0
 
 - Push to a new Notion path: type `Projects/Homelab/Runbooks` in the "Where should it go?" dialog. A live preview shows which pages exist and which will be created, with suggestions for existing pages. Missing pages are created once and reused.

@@ -37,7 +37,7 @@ class Notice { constructor(m) { Notice.last = m; } hide() {} }
 class Menu { constructor() { this.items = []; } addItem(cb) { const i = { setTitle: (t) => { i.t = t; return i; }, setIcon: () => i, setSection: () => i, onClick: () => i }; cb(i); this.items.push(i.t); return this; } addSeparator() { return this; } showAtMouseEvent() {} }
 class ButtonComponent { constructor() {} setButtonText() { return this; } onClick() { return this; } setCta() { return this; } setIcon() { return this; } setTooltip() { return this; } }
 class ItemView { constructor(leaf) { this.leaf = leaf; this.contentEl = document.createElement('div'); } }
-const stub = { ItemView, WorkspaceLeaf: class {}, Plugin, PluginSettingTab, Setting, Modal, Notice, Menu, TFile, TFolder, TAbstractFile, ButtonComponent, FuzzySuggestModal: Modal, SuggestModal, requireApiVersion: () => true, MarkdownView: class {}, App: class {}, normalizePath: (p) => p.replace(/\/+/g, "/").replace(/^\/|\/$/g, ""), requestUrl: async () => ({ status: 401, json: { code: "unauthorized", message: "API token is invalid." }, text: "", headers: {} }) };
+const stub = { ItemView, WorkspaceLeaf: class {}, Plugin, PluginSettingTab, Setting, Modal, Notice, Menu, TFile, TFolder, TAbstractFile, ButtonComponent, FuzzySuggestModal: Modal, SuggestModal, requireApiVersion: () => true, getLanguage: () => "en", MarkdownView: class {}, App: class {}, normalizePath: (p) => p.replace(/\/+/g, "/").replace(/^\/|\/$/g, ""), requestUrl: async () => ({ status: 401, json: { code: "unauthorized", message: "API token is invalid." }, text: "", headers: {} }) };
 Module._load = function (req, ...rest) { if (req === "obsidian") return stub; return orig.call(this, req, ...rest); };
 const P = require("../main.js").default;
 (async () => {
