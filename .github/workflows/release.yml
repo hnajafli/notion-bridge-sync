@@ -1,11 +1,16 @@
 name: Release
-# Push a tag equal to the manifest version (for example 1.2.0, without "v")
-# to build, test and publish a release with main.js, manifest.json and styles.css.
+# Actions → Release → Run workflow: builds, tests and publishes the version in
+# manifest.json as a release (tag = version, no "v") with main.js, manifest.json
+# and styles.css attached. Pushing such a tag does the same.
 on:
+  workflow_dispatch:
   push:
     tags: ["*.*.*"]
 permissions:
   contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -20,14 +25,22 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
-      - run: node scripts/verify-release.mjs "${GITHUB_REF_NAME}"
+      - name: Read version
+        id: version
+        run: echo "version=$(node -p 'require("./manifest.json").version')" >> "$GITHUB_OUTPUT"
+      - run: node scripts/verify-release.mjs "${{ steps.version.outputs.version }}"
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" main.js manifest.json styles.css --clobber
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "$VERSION" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $VERSION"; exit 1
+          fi
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION exists: updating its files."
+            gh release upload "$VERSION" main.js manifest.json styles.css --clobber
           else
-            notes=$(awk -v v="## $GITHUB_REF_NAME" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md)
-            gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css --title "$GITHUB_REF_NAME" --notes "$notes"
+            notes=$(awk -v v="## $VERSION" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md)
+            gh release create "$VERSION" main.js manifest.json styles.css --target "$GITHUB_SHA" --title "$VERSION" --notes "$notes"
           fi
