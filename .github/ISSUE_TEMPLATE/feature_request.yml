@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea that would make syncing with Notion better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation and what you would like the plugin to do.
+    validations:
+      required: true

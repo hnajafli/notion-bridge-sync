@@ -1,0 +1,44 @@
+{
+  "name": "notion-bridge-sync",
+  "version": "1.2.0",
+  "description": "Two-way Obsidian and Notion sync that keeps your formatting.",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc -p . && node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "lint": "eslint .",
+    "test": "tsx --import ./test/setup-globals.ts test/engine.test.ts && tsx --import ./test/setup-globals.ts test/features.test.ts && tsx --import ./test/setup-globals.ts test/e2e-http.test.ts && tsx --import ./test/setup-globals.ts test/diff.test.ts && tsx --import ./test/setup-globals.ts test/vault.test.ts && node test/smoke.cjs",
+    "verify": "node scripts/verify-release.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "notion",
+    "sync",
+    "markdown"
+  ],
+  "author": "Huseyn Najafli",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "globals": "^17.15.0",
+    "jsdom": "^24.1.3",
+    "obsidian": "^1.16.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hnajafli/notion-bridge-sync.git"
+  },
+  "homepage": "https://github.com/hnajafli/notion-bridge-sync#readme",
+  "bugs": {
+    "url": "https://github.com/hnajafli/notion-bridge-sync/issues"
+  },
+  "private": true
+}

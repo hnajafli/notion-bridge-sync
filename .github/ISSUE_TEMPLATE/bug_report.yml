@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not sync or convert as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Smallest note that shows the problem
+      description: The Markdown (or a description of the Notion blocks) that does not convert or sync correctly. Remove anything private.
+      render: markdown
+  - type: textarea
+    id: log
+    attributes:
+      label: Sync log
+      description: Command palette → "Show sync log" → Copy. Remove anything private.
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin version, Obsidian version, desktop or mobile, operating system.
+    validations:
+      required: true

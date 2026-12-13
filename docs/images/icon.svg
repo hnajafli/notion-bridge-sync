@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2140"/>
+      <stop offset="1" stop-color="#121018"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9a4ff"/>
+      <stop offset="1" stop-color="#7148e8"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="111.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- left: a Markdown note -->
+  <g filter="url(#shadow)" transform="rotate(-7 160 214)">
+    <rect x="84" y="112" width="152" height="196" rx="26" fill="url(#violet)"/>
+    <text x="110" y="176" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="52" fill="#ffffff" fill-opacity="0.95">#</text>
+    <rect x="110" y="200" width="98" height="12" rx="6" fill="#ffffff" fill-opacity="0.9"/>
+    <rect x="110" y="226" width="78" height="12" rx="6" fill="#ffffff" fill-opacity="0.65"/>
+    <rect x="110" y="252" width="90" height="12" rx="6" fill="#ffffff" fill-opacity="0.65"/>
+  </g>
+
+  <!-- right: a block page -->
+  <g filter="url(#shadow)" transform="rotate(7 352 214)">
+    <rect x="276" y="112" width="152" height="196" rx="26" fill="#fbfaf8"/>
+    <rect x="302" y="142" width="22" height="22" rx="6" fill="#191919"/>
+    <rect x="334" y="147" width="66" height="12" rx="6" fill="#191919"/>
+    <path d="M304 186 l12 7 l-12 7 z" fill="#191919" fill-opacity="0.75"/>
+    <rect x="326" y="187" width="74" height="12" rx="6" fill="#191919" fill-opacity="0.55"/>
+    <rect x="302" y="216" width="98" height="40" rx="9" fill="#efe9ff"/>
+    <rect x="312" y="230" width="60" height="11" rx="5.5" fill="#7148e8" fill-opacity="0.85"/>
+    <rect x="302" y="270" width="84" height="12" rx="6" fill="#191919" fill-opacity="0.55"/>
+  </g>
+
+  <!-- the bridge: a two-way arc -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 356 Q256 268 384 356" stroke="url(#arc)" stroke-width="22"/>
+    <path d="M140 400 L372 400" stroke="#ffffff" stroke-opacity="0.9" stroke-width="16"/>
+    <path d="M190 346 L190 400 M256 318 L256 400 M322 346 L322 400" stroke="#ffffff" stroke-opacity="0.55" stroke-width="9"/>
+  </g>
+  <path d="M100 400 l46 -27 v54 z" fill="#a78bfa"/>
+  <path d="M412 400 l-46 -27 v54 z" fill="#ffffff"/>
+</svg>

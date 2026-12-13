@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1630"/>
+      <stop offset="0.55" stop-color="#14111c"/>
+      <stop offset="1" stop-color="#0e0d12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#7148e8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7148e8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bgb)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+  <svg x="90" y="150" width="380" height="380" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="i-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2140"/>
+      <stop offset="1" stop-color="#121018"/>
+    </linearGradient>
+    <linearGradient id="i-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9a4ff"/>
+      <stop offset="1" stop-color="#7148e8"/>
+    </linearGradient>
+    <linearGradient id="i-arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="i-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#i-bg)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="111.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- left: a Markdown note -->
+  <g filter="url(#i-shadow)" transform="rotate(-7 160 214)">
+    <rect x="84" y="112" width="152" height="196" rx="26" fill="url(#i-violet)"/>
+    <text x="110" y="176" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="52" fill="#ffffff" fill-opacity="0.95">#</text>
+    <rect x="110" y="200" width="98" height="12" rx="6" fill="#ffffff" fill-opacity="0.9"/>
+    <rect x="110" y="226" width="78" height="12" rx="6" fill="#ffffff" fill-opacity="0.65"/>
+    <rect x="110" y="252" width="90" height="12" rx="6" fill="#ffffff" fill-opacity="0.65"/>
+  </g>
+
+  <!-- right: a block page -->
+  <g filter="url(#i-shadow)" transform="rotate(7 352 214)">
+    <rect x="276" y="112" width="152" height="196" rx="26" fill="#fbfaf8"/>
+    <rect x="302" y="142" width="22" height="22" rx="6" fill="#191919"/>
+    <rect x="334" y="147" width="66" height="12" rx="6" fill="#191919"/>
+    <path d="M304 186 l12 7 l-12 7 z" fill="#191919" fill-opacity="0.75"/>
+    <rect x="326" y="187" width="74" height="12" rx="6" fill="#191919" fill-opacity="0.55"/>
+    <rect x="302" y="216" width="98" height="40" rx="9" fill="#efe9ff"/>
+    <rect x="312" y="230" width="60" height="11" rx="5.5" fill="#7148e8" fill-opacity="0.85"/>
+    <rect x="302" y="270" width="84" height="12" rx="6" fill="#191919" fill-opacity="0.55"/>
+  </g>
+
+  <!-- the bridge: a two-way arc -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 356 Q256 268 384 356" stroke="url(#i-arc)" stroke-width="22"/>
+    <path d="M140 400 L372 400" stroke="#ffffff" stroke-opacity="0.9" stroke-width="16"/>
+    <path d="M190 346 L190 400 M256 318 L256 400 M322 346 L322 400" stroke="#ffffff" stroke-opacity="0.55" stroke-width="9"/>
+  </g>
+  <path d="M100 400 l46 -27 v54 z" fill="#a78bfa"/>
+  <path d="M412 400 l-46 -27 v54 z" fill="#ffffff"/>
+</svg>
+  <text x="560" y="250" font-family="Inter, sans-serif" font-weight="800" font-size="92" fill="#ffffff" letter-spacing="-2">Notion Bridge</text>
+  <text x="562" y="310" font-family="Inter, sans-serif" font-size="30" fill="#c9c1e8">Two-way sync between Obsidian and Notion</text>
+  <text x="562" y="348" font-family="Inter, sans-serif" font-size="30" fill="#c9c1e8">that keeps your formatting.</text>
+  <g transform="translate(562,376)"><rect width="112" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/><text x="56" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="500" fill="#e9e4ff">Callouts</text></g><g transform="translate(684,376)"><rect width="101" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/><text x="50" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="500" fill="#e9e4ff">Toggles</text></g><g transform="translate(795,376)"><rect width="101" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/><text x="50" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="500" fill="#e9e4ff">Columns</text></g><g transform="translate(906,376)"><rect width="90" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/><text x="45" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="500" fill="#e9e4ff">Colors</text></g><g transform="translate(1006,376)"><rect width="90" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/><text x="45" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="500" fill="#e9e4ff">Tables</text></g><g transform="translate(1106,376)"><rect width="90" height="42" rx="21" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.16"/><text x="45" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="500" fill="#e9e4ff">Images</text></g>
+  <text x="562" y="482" font-family="Inter, sans-serif" font-size="21" fill="#9d94bd">Block-level diffs · 3-way merge · Auto sync · Desktop &amp; mobile</text>
+</svg>

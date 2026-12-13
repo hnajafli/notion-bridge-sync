@@ -1,0 +1,10 @@
+{
+	"id": "notion-bridge-sync",
+	"name": "Notion Bridge",
+	"version": "1.2.0",
+	"minAppVersion": "1.6.6",
+	"description": "Sync notes both ways with Notion: push or pull single notes, folders or the whole vault, keeping callouts, colors, toggles, columns, tables, images and links intact.",
+	"author": "Huseyn Najafli",
+	"authorUrl": "https://github.com/hnajafli",
+	"isDesktopOnly": false
+}
